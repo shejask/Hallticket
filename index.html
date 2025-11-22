@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Hall Ticket Generator</title>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white shadow p-6 rounded-lg">
+
+    <div class="text-center mb-4">
+      <img src="https://www.cbpd.co.uk/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FCBPD_LOGO.7c42c792.png&w=640&q=75" class="mx-auto h-20" />
+      <h1 class="text-xl font-serif font-bold mt-2">CENTRAL BOARD OF PROFESSIONAL DEVELOPMENT</h1>
+    </div>
+
+    <form id="ticketForm" class="space-y-4" enctype="multipart/form-data">
+      <div>
+        <label class="font-semibold">Name of Candidate</label>
+        <input type="text" id="name" class="w-full border p-2 rounded" required />
+      </div>
+
+      <div>
+        <label class="font-semibold">Date of Birth</label>
+        <input type="date" id="dob" class="w-full border p-2 rounded" required />
+      </div>
+
+      <div>
+        <label class="font-semibold">Course</label>
+        <input type="text" id="course" class="w-full border p-2 rounded" required />
+      </div>
+
+      <div>
+        <label class="font-semibold">Course Duration</label>
+        <input type="text" id="duration" class="w-full border p-2 rounded" required />
+      </div>
+
+      <div>
+        <label class="font-semibold">Examination Centre</label>
+        <input type="text" id="centre" class="w-full border p-2 rounded" required />
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="font-semibold">Examination Date</label>
+          <input type="date" id="examDate" class="w-full border p-2 rounded" required />
+        </div>
+        <div>
+          <label class="font-semibold">Examination Time</label>
+          <input type="text" id="examTime" class="w-full border p-2 rounded" placeholder="10 AM - 12 PM" required />
+        </div>
+      </div>
+
+      <div>
+        <label class="font-semibold">Exam Test Code</label>
+        <input type="text" id="testCode" class="w-full border p-2 rounded" required />
+      </div>
+
+      <div>
+        <label class="font-semibold">Roll Number</label>
+        <input type="text" id="roll" class="w-full border p-2 rounded" required />
+      </div>
+
+      <div>
+        <label class="font-semibold">Upload Candidate Photo</label>
+        <input type="file" id="photo" accept="image/*" class="w-full border p-2 rounded" required />
+      </div>
+
+      <button type="button" onclick="generatePDF()" class="bg-blue-600 text-white px-4 py-2 rounded">Generate PDF</button>
+    </form>
+  </div>
+
+<script>
+function generatePDF() {
+  const name = document.getElementById('name').value;
+  const dob = document.getElementById('dob').value;
+  const course = document.getElementById('course').value;
+  const duration = document.getElementById('duration').value;
+  const centre = document.getElementById('centre').value;
+  const examDate = document.getElementById('examDate').value;
+  const examTime = document.getElementById('examTime').value;
+  const testCode = document.getElementById('testCode').value;
+  const roll = document.getElementById('roll').value;
+  const photoFile = document.getElementById('photo').files[0];
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const base64Photo = e.target.result;
+
+    const pdfWindow = window.open('', '_blank');
+
+    pdfWindow.document.write(`
+      <html>
+      <head><title>Hall Ticket PDF</title></head>
+      <body style="font-family:Arial; padding:20px; position:relative;">
+
+      <img src="https://www.cbpd.co.uk/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FCBPD_LOGO.7c42c792.png&w=640&q=75" 
+      style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:90%; opacity:0.15; z-index:-1;" />
+
+      <div style="text-align:center;">
+        <img src="https://www.cbpd.co.uk/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FCBPD_LOGO.7c42c792.png&w=640&q=75" style="height:90px; margin:auto;" />
+        <h2 style="font-family:serif; font-weight:bold;">CENTRAL BOARD OF PROFESSIONAL DEVELOPMENT</h2>
+        <h3>FINAL EXAMINATION – 2025</h3>
+        <h3>HALLTICKET</h3>
+      </div><br>
+
+      <div style="margin-top:5px;"></div>
+      <table border="1" width="100%" cellspacing="0" cellpadding="8">
+        <tr><td><b>Name of Candidate</b></td><td>${name}</td></tr>
+        <tr><td><b>Date of Birth</b></td><td>${dob}</td></tr>
+        <tr><td><b>Course</b></td><td>${course}</td></tr>
+        <tr><td><b>Course Duration</b></td><td>${duration}</td></tr>
+        <tr><td><b>Examination Centre</b></td><td>${centre}</td></tr>
+        <tr><td><b>Examination Date</b></td><td>${examDate}</td></tr>
+        <tr><td><b>Examination Time</b></td><td>${examTime}</td></tr>
+        <tr><td><b>Exam Test Code</b></td><td>${testCode}</td></tr>
+      </table>
+
+      <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+        <h3>Roll Number: ${roll}</h3>
+        <img src="${base64Photo}" style="height:120px; width:100px; object-fit:cover; border:1px solid #000;" />
+      </div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:60px;">
+        <div style="text-align:center;">
+          <hr style="width:150px;">
+          <p>Signature of Examination Supervisor</p>
+        </div>
+
+        <div style="text-align:center;">
+          <hr style="width:150px;">
+          <p>Seal<br>(Examination Centre)</p>
+        </div>
+
+        <div style="text-align:center;">
+          <hr style="width:150px;">
+          <p>Signature of Candidate</p>
+        </div>
+      </div>
+
+      <h3 style="text-align:center; margin-top:40px;">INSTRUCTIONS TO THE CANDIDATE</h3>
+      <p style="font-size:14px; margin-top:10px; text-align:left;">
+        1. Register Number, Subject code are to be entered in the column provided correctly. Do not write your Register Number or name anywhere else in the answer book.<br>
+        2. Use of any incriminating written printed/xerox material, calculator, cell phone or any other electronic devices are prohibited.<br>
+        3. Malpractice of any nature is punishable.<br>
+        4. You have to write the Question Numbers and Answers within the border line provided.
+      </p>
+
+      </body></html>
+    `);
+
+    pdfWindow.document.close();
+  };
+
+  reader.readAsDataURL(photoFile);
+}
+</script>
+
+</body>
+</html>
